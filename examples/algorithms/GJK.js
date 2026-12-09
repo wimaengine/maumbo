@@ -33,12 +33,13 @@ gui.add(settings, 'rotationB', -Math.PI, Math.PI, 0.01).name('B rotation')
 gui.add(settings, 'showSamples').name('Minkowski samples')
 
 /**
- * @import { Shape2 } from 'maumbo'
+ * @import { Shape2, CompoundShape2 } from 'maumbo'
+ * @typedef {Exclude<Shape2, CompoundShape2>} ConvexShape2
  */
 
 /**
  * @param {string} name
- * @returns {Shape2}
+ * @returns {ConvexShape2}
  */
 function createShape(name) {
   if (name === 'Circle') return new Circle(34)
@@ -53,7 +54,7 @@ function createShape(name) {
 }
 
 /**
- * @param {Shape2} shape
+ * @param {ConvexShape2} shape
  * @param {number} resolution
  */
 function pointsOf(shape, resolution) {
@@ -63,7 +64,7 @@ function pointsOf(shape, resolution) {
 }
 
 /**
- * @param {Shape2} shape
+ * @param {ConvexShape2} shape
  * @param {Affine2} transform
  * @param {Affine2} inverse
  * @param {Vector2} direction
@@ -75,7 +76,7 @@ function transformSupport(shape, transform, inverse, direction) {
 
 /**
  * @param {Gizmo2D} gizmo
- * @param {Shape2} shape
+ * @param {ConvexShape2} shape
  * @param {Affine2} transform
  * @param {Color} color
  * @param {number} resolution
