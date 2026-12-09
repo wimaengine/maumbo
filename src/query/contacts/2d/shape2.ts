@@ -1,4 +1,14 @@
-import { Circle, Capsule, Ellipse, Line2, Rectangle, ConvexPolygon, Triangle, type Shape2 } from '../../../shapes'
+import {
+  Circle,
+  Capsule,
+  Ellipse,
+  Line2,
+  Rectangle,
+  ConvexPolygon,
+  Triangle,
+  CompoundShape2,
+  type Shape2
+} from '../../../shapes'
 import { Affine2 } from 'hisabati'
 import { Contact2D } from '../../../core'
 import {
@@ -270,7 +280,54 @@ export function getShape2Contacts(
     const contacts = ellipseTriangleContacts(shapeB, shapeA, transformInv, transform)
     if (contacts) contacts.forEach((contact) => contact.flip())
     return contacts
+  } else if (shapeA instanceof CompoundShape2) {
+    return compoundContacts(shapeA, shapeB, transformA, transformB)
+  } else if (shapeB instanceof CompoundShape2) {
+    return compoundContacts(shapeB, shapeA, transformB, transformA, true)
   }
 
   return undefined
+}
+
+/**
+ * Gets contacts by testing every leaf shape in a compound against the other
+ * shape. Nested compounds are handled by dispatching back through this
+ * function, so a compound is never reduced to its convex-hull support map.
+ */
+function compoundContacts(
+  compound: CompoundShape2,
+  other: Shape2,
+  compoundTransform: Affine2,
+  otherTransform: Affine2,
+  flip = false
+): Contact2D[] | undefined {
+  const contacts: Contact2D[] = []
+
+  for (const part of compound.parts) {
+    const childTransform = part.transform
+      ? Affine2.multiply(compoundTransform, part.transform, new Affine2())
+      : compoundTransform
+    const partContacts = flip
+      ? getShape2Contacts(other, part.shape as Shape2, otherTransform, childTransform)
+      : getShape2Contacts(part.shape as Shape2, other, childTransform, otherTransform)
+
+    if (partContacts) {
+      // The recursive query returns contacts in the child shape's local space.
+      // Convert that side back into the compound's local space before exposing
+      // the contacts to the caller. `childTransform` is for collision testing;
+      // using it here would incorrectly return world-space points.
+      if (part.transform) {
+        for (const contact of partContacts) {
+          const point = flip ? contact.pointB : contact.pointA
+          const normal = flip ? contact.normalB : contact.normalA
+          Affine2.transform(part.transform, point, point)
+          Affine2.transformWithoutTranslation(part.transform, normal, normal)
+        }
+      }
+
+      contacts.push(...partContacts)
+    }
+  }
+
+  return contacts.length ? contacts : undefined
 }
