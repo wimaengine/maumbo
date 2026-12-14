@@ -47,8 +47,8 @@ export function getShape2Intersections(
   transformB: Affine2,
   tolerance = 1e-8
 ): Intersection2D | undefined {
-  const transform = Affine2.invert(transformA).multiply(transformB)
-  const transformInv = Affine2.invert(transform)
+  const transform = Affine2.inverse(transformA).multiply(transformB)
+  const transformInv = Affine2.inverse(transform)
 
   if (shapeA instanceof Circle && shapeB instanceof Circle) {
     return circleIntersection(shapeA, shapeB, transform, tolerance)

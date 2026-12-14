@@ -67,7 +67,7 @@ function calcFaceNormals3D(vertices: Vector3[], tolerance?: number): Vector3[] {
 
         Vector3.normalize(axis, axis)
 
-        if (Vector3.dot(axis, Vector3.subtract(center, a)) > 0) Vector3.reverse(axis, axis)
+        if (Vector3.dot(axis, Vector3.subtract(center, a)) > 0) Vector3.negate(axis, axis)
 
         if (!checkifEquals(axis, axes, tolerance)) axes.push(axis)
       }
@@ -83,7 +83,7 @@ function calcFaceNormals3D(vertices: Vector3[], tolerance?: number): Vector3[] {
  * @param {number} [tolerance]
  */
 function checkifEquals(axis: Vector3, axes: Vector3[], tolerance?: number): boolean {
-  const reverse = axis.clone().reverse()
+  const reverse = axis.clone().negate()
   
   for (let i = 0; i < axes.length; i++) {
     const refAxis = axes[i]

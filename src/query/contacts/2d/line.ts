@@ -80,7 +80,7 @@ export function linesContact(
 
   const normalA = Affine2
     .transformWithoutTranslation(transform, normalB)
-    .reverse()
+    .negate()
 
   const contactB = closestB
   const contactA = Vector2.add(

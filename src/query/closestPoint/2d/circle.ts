@@ -13,8 +13,8 @@ export function getCircleClosestPoint(
   const radiiSum = circleA.radius + circleB.radius
   const distance = Math.sqrt(distSquared)
   const normal1 = distance !== 0 ? new Vector2(dx / distance, dy / distance) : Vector2.copy(Vector2.Y)
-  const inverse = Affine2.invert(transform, new Affine2())
-  const normal2 = Vector2.reverse(
+  const inverse = Affine2.inverse(transform, new Affine2())
+  const normal2 = Vector2.negate(
     Affine2.transformWithoutTranslation(inverse, normal1, new Vector2())
   )
   

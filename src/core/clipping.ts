@@ -30,7 +30,7 @@ export function projectSupportMapToAxis(
   axis: Vector2
 ): [number, number] {
   const maxPoint = shape.getSupportPoint2d(axis)
-  const minPoint = shape.getSupportPoint2d(axis.clone().reverse())
+  const minPoint = shape.getSupportPoint2d(axis.clone().negate())
   const max = Vector2.dot(axis, maxPoint)
   const min = Vector2.dot(axis, minPoint)
 
@@ -142,7 +142,7 @@ function buildEdgeEdgeContacts(
   }
 
   const o2 = Vector2.dot(reference.v2, refDir)
-  const clip2 = clipSegment(clip1[0], clip1[1], refDir.clone().reverse(), -o2, tolerance)
+  const clip2 = clipSegment(clip1[0], clip1[1], refDir.clone().negate(), -o2, tolerance)
 
   if (clip2.length < 2) {
     return []
@@ -189,7 +189,7 @@ function buildPointEdgeContacts(
 
 export function buildPointPointContact(pointA: Vector2, pointB: Vector2, normal: Vector2, depth: number): Contact2D[] {
   const normalA = normal.magnitudeSquared() === 0 ? Vector2.X.clone() : normal.clone().normalize()
-  const normalB = normalA.clone().reverse()
+  const normalB = normalA.clone().negate()
 
   return [
     new Contact2D(
@@ -211,8 +211,8 @@ function createContact(
 ): Contact2D {
   const normalA = referenceShape === 'A'
     ? referenceNormal.clone()
-    : referenceNormal.clone().reverse()
-  const normalB = normalA.clone().reverse()
+    : referenceNormal.clone().negate()
+  const normalB = normalA.clone().negate()
 
   if (referenceShape === 'A') {
     return new Contact2D(

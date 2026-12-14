@@ -70,7 +70,7 @@ function pointsOf(shape, resolution) {
  * @param {Vector2} direction
  */
 function transformSupport(shape, transform, inverse, direction) {
-  const localDirection = Affine2.transformWithoutTranslation(inverse, direction.clone().reverse())
+  const localDirection = Affine2.transformWithoutTranslation(inverse, direction.clone().negate())
   return Affine2.transform(transform, shape.getSupportPoint2d(localDirection))
 }
 
@@ -131,9 +131,9 @@ function drawScene(gizmo) {
     Rotary.fromAngle(settings.rotationB),
     new Vector2(1, 1)
   )
-  const inverseA = transformA.clone().invert()
+  const inverseA = transformA.clone().inverse()
   const transformB = Affine2.multiply(inverseA, worldTransformB, new Affine2())
-  const inverse = transformB.clone().invert()
+  const inverse = transformB.clone().inverse()
   const width = canvas2d.width
   const height = canvas2d.height
   const left = new Vector2(width * 0.27, height * 0.52)

@@ -20,7 +20,7 @@ export class CompoundShape2Part implements SupportMapped2d {
   setTransform(transform?: Affine2): this {
     this.transform = transform
     this.inverseTransform = transform
-      ? Affine2.invert(transform, new Affine2())
+      ? Affine2.inverse(transform, new Affine2())
       : undefined
     return this
   }
@@ -40,7 +40,7 @@ export class CompoundShape2Part implements SupportMapped2d {
 
   project(axis: Vector2): [number, number] {
     const maxPoint = this.getSupportPoint2d(axis)
-    const minPoint = this.getSupportPoint2d(axis.clone().reverse())
+    const minPoint = this.getSupportPoint2d(axis.clone().negate())
     const max = Vector2.dot(axis, maxPoint)
     const min = Vector2.dot(axis, minPoint)
     return min <= max ? [min, max] : [max, min]
@@ -94,7 +94,7 @@ export class CompoundShape2 implements SupportMapped2d, Boundable2D, PointQuery2
 
   project(axis: Vector2): [number, number] {
     const maxPoint = this.getSupportPoint2d(axis)
-    const minPoint = this.getSupportPoint2d(axis.clone().reverse())
+    const minPoint = this.getSupportPoint2d(axis.clone().negate())
     const max = Vector2.dot(axis, maxPoint)
     const min = Vector2.dot(axis, minPoint)
     return min <= max ? [min, max] : [max, min]
@@ -163,7 +163,7 @@ export class CompoundShape2 implements SupportMapped2d, Boundable2D, PointQuery2
   }
 
   queryPoint(point: Vector2, transform: Affine2, tolerance = 0): boolean {
-    return this.queryPointLocal(Affine2.invert(transform, new Affine2()).transform(point.clone()), tolerance)
+    return this.queryPointLocal(Affine2.inverse(transform, new Affine2()).transform(point.clone()), tolerance)
   }
 
   queryPointDistance(point: Vector2, tolerance = 0): number {

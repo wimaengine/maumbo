@@ -43,6 +43,6 @@
     "README.md"
   ],
   "dependencies": {
-    "hisabati": "^0.2.0"
+    "hisabati": "^0.3.0"
   }
 }

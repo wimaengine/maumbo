@@ -14,7 +14,7 @@ export class Ellipse implements Boundable2D, SupportMapped2d, PointQuery2D {
 
   getVertices(axis: Vector2): [Vector2, Vector2] {
     const v1 = this.getSupportPoint2d(axis)
-    const v2 = v1.clone().reverse()
+    const v2 = v1.clone().negate()
 
     return [v1, v2]
   }
@@ -128,7 +128,7 @@ export class Ellipse implements Boundable2D, SupportMapped2d, PointQuery2D {
 
   queryPoint(point: Vector2, transform: Affine2, tolerance = 0): boolean {
     return this.queryPointLocal(
-      Affine2.invert(transform, new Affine2()).transform(point.clone()),
+      Affine2.inverse(transform, new Affine2()).transform(point.clone()),
       tolerance
     )
   }

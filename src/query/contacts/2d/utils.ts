@@ -29,7 +29,7 @@ export function gjkEPAContact2d(
     shapeA.getFeature2d(epa.normal),
     transformFeature2d(
       shapeB.getFeature2d(
-        Affine2.transformWithoutTranslation(invTransform, epa.normal.clone().reverse())
+        Affine2.transformWithoutTranslation(invTransform, epa.normal.clone().negate())
       ),
       transform
     ),
@@ -44,7 +44,7 @@ export function gjkEPAContact2d(
       Affine2.transform(
         transform,
         shapeB.getSupportPoint2d(
-          Affine2.transformWithoutTranslation(invTransform, epa.normal.clone().reverse())
+          Affine2.transformWithoutTranslation(invTransform, epa.normal.clone().negate())
         )
       ),
       epa.normal,
@@ -94,10 +94,10 @@ export function getContacts(
   position: Vector2
 ): Contact2D[] | undefined {
   let axis = results.axis.clone()
-  if (axis.dot(position) < 0) axis = axis.reverse()
+  if (axis.dot(position) < 0) axis = axis.negate()
 
   const featureA = getPolygonFeature(verticesA, axis)
-  const featureB = getPolygonFeature(verticesB, axis.clone().reverse())
+  const featureB = getPolygonFeature(verticesB, axis.clone().negate())
   const contacts = buildContactsFromFeatures(featureA, featureB, axis, results.overlap, 0)
   return contacts.length ? contacts : undefined
 }
@@ -109,7 +109,7 @@ export function getFeatureContacts(
   position: Vector2
 ): Contact2D[] | undefined {
   let axis = results.axis.clone()
-  if (axis.dot(position) < 0) axis = axis.reverse()
+  if (axis.dot(position) < 0) axis = axis.negate()
 
   const contacts = buildContactsFromFeatures(featureA, featureB, axis, results.overlap, 0)
   return contacts.length ? contacts : undefined
@@ -127,11 +127,11 @@ export function satSupportMapContact2d(
   if (!results) return undefined
 
   const axis = results.axis.dot(position) < 0
-    ? results.axis.clone().reverse()
+    ? results.axis.clone().negate()
     : results.axis.clone()
   const contacts = getFeatureContacts(
     shape.getFeature2d(axis),
-    getPolygonFeature(vertices, axis.clone().reverse()),
+    getPolygonFeature(vertices, axis.clone().negate()),
     results,
     position
   )

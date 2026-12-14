@@ -135,7 +135,7 @@ export class ConvexPolygon implements SupportMapped2d, Boundable2D, PointQuery2D
 
   queryPoint(point: Vector2, transform: Affine2, tolerance = 0): boolean {
     return this.queryPointLocal(
-      Affine2.invert(transform, new Affine2()).transform(point.clone()),
+      Affine2.inverse(transform, new Affine2()).transform(point.clone()),
       tolerance
     )
   }
@@ -174,7 +174,7 @@ function calcFaceNormals2D(vertices: Vector2[], tolerance?: number): Vector2[] {
  * @param {number} [tolerance]
  */
 function checkifEquals(axis: Vector2, axes: Vector2[], tolerance?: number): boolean {
-  const reverse = axis.clone().reverse()
+  const reverse = axis.clone().negate()
 
   for (let i = 0; i < axes.length; i++) {
     const refAxis = axes[i]

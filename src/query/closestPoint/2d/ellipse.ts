@@ -13,7 +13,7 @@ export function ellipseEllipseClosestPoint(
   const pointsA = ellipseA.getPoints(ELLIPSE_SAMPLES)
   const pointsB = ellipseB.getPoints(ELLIPSE_SAMPLES).map((point: Vector2) => Affine2.transform(transform, point))
   const closest = getClosestPoints(pointsA, pointsB)[0]
-  const inverse = Affine2.invert(transform, new Affine2())
+  const inverse = Affine2.inverse(transform, new Affine2())
 
   if (!closest) {
     return new ClosestPoint2D(Vector2.Zero.clone(), Vector2.Zero.clone(), Infinity)
@@ -31,7 +31,7 @@ export function ellipseCircleClosestPoint(
   const pointsA = ellipse.getPoints(ELLIPSE_SAMPLES)
   const pointsB = circle.getPoints(ELLIPSE_SAMPLES).map((point: Vector2) => Affine2.transform(transform, point))
   const closest = getClosestPoints(pointsA, pointsB)[0]
-  const inverse = Affine2.invert(transform, new Affine2())
+  const inverse = Affine2.inverse(transform, new Affine2())
 
   if (!closest) {
     return new ClosestPoint2D(Vector2.Zero.clone(), Vector2.Zero.clone(), Infinity)

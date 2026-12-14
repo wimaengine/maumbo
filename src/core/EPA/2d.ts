@@ -31,7 +31,7 @@ export function EPA2d(
     }
 
     const alignedNormal = Vector2.dot(edge.normal, position) < 0
-      ? edge.normal.clone().reverse()
+      ? edge.normal.clone().negate()
       : edge.normal
     const point = support(shapeA, shapeB, transform, invTransform, alignedNormal)
     const distance = Vector2.dot(point.point, alignedNormal)
@@ -53,7 +53,7 @@ export function EPA2d(
   }
 
   const normal = Vector2.dot(edge.normal, position) < 0
-    ? edge.normal.clone().reverse()
+    ? edge.normal.clone().negate()
     : edge.normal
 
   return {
@@ -110,7 +110,7 @@ function findClosestEdge(polytope: SupportPoint<Vector2>[]): { distance: number,
     normal = normal.normalize()
 
     if (Vector2.dot(normal, a) < 0) {
-      normal = normal.reverse()
+      normal = normal.negate()
     }
 
     const distance = Vector2.dot(normal, a)
@@ -144,7 +144,7 @@ function support(
   const pointB = Affine2.transform(
     transform,
     shapeB.getSupportPoint2d(
-      Affine2.transformWithoutTranslation(invTransform, direction.clone().reverse())
+      Affine2.transformWithoutTranslation(invTransform, direction.clone().negate())
     )
   )
 

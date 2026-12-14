@@ -75,7 +75,7 @@ export function capsuleContacts(
     const normalA = point.distance !== 0
       ? Vector2.divideScalar(point.delta, point.distance)
       : Vector2.Y.clone()
-    const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).reverse()
+    const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).negate()
     const pointB = invTransform.transform(point.pointB)
 
     return new Contact2D(
@@ -131,7 +131,7 @@ export function capsuleCircleContact(
   const penetration = radiusSum - distance
 
   const normalA = distance !== 0 ? Vector2.divideScalar(dist, distance) : Vector2.Y.clone()
-  const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).reverse()
+  const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).negate()
 
   return new Contact2D(
     Vector2.multiplyScalar(normalA, capsule.radius).add(closest),

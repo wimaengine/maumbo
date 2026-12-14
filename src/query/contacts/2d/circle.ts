@@ -26,7 +26,7 @@ export function circleContact(
   
   const penetration = radiiSum - distance
   const normalA = distance !== 0 ? new Vector2(dx / distance, dy / distance) : Vector2.Y.clone()
-  const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).reverse()
+  const normalB = Affine2.transformWithoutTranslation(invTransform, normalA).negate()
   
   return new Contact2D(
     Vector2.multiplyScalar(normalA, a.radius),

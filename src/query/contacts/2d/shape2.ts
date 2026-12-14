@@ -61,8 +61,8 @@ export function getShape2Contacts(
   transformA: Affine2,
   transformB: Affine2
 ): Contact2D[] | undefined {
-  const transform = Affine2.invert(transformA).multiply(transformB)
-  const transformInv = Affine2.invert(transform)
+  const transform = Affine2.inverse(transformA).multiply(transformB)
+  const transformInv = Affine2.inverse(transform)
 
   if (shapeA instanceof Circle && shapeB instanceof Circle) {
     const contact = circleContact(shapeA, shapeB, transform, transformInv)

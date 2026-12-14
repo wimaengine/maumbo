@@ -16,7 +16,7 @@ export function GJK2d(
   let direction = startDirection.clone()
   const simplex = [support(shapeA, shapeB, transform, invTransform, direction)]
 
-  direction = simplex[0].point.clone().reverse()
+  direction = simplex[0].point.clone().negate()
 
   for (let i = 0; i < GJK_MAX_ITERATIONS; i++) {
     if (direction.magnitudeSquared() === 0) {
@@ -47,7 +47,7 @@ export function GJK2d(
 
 function handleSimplex(simplex: SupportPoint<Vector2>[], direction: Vector2): boolean {
   const a = simplex[0]
-  const ao = a.point.clone().reverse()
+  const ao = a.point.clone().negate()
 
   if (simplex.length === 2) {
     const b = simplex[1]
@@ -104,7 +104,7 @@ function support(
   const pointB = Affine2.transform(
     transform,
     shapeB.getSupportPoint2d(
-      Affine2.transformWithoutTranslation(invTransform, direction.clone().reverse())
+      Affine2.transformWithoutTranslation(invTransform, direction.clone().negate())
     )
   )
 

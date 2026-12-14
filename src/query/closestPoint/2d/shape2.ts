@@ -12,7 +12,7 @@ export function getShape2ClosestPoints(
   transformB: Affine2
 ): ClosestPoint2D[] | undefined {
   const transform = Affine2.multiply(
-    Affine2.invert(transformA, new Affine2()),
+    Affine2.inverse(transformA, new Affine2()),
     transformB
   )
   
@@ -29,7 +29,7 @@ export function getShape2ClosestPoints(
   }
 
   if (shapeA instanceof Circle && shapeB instanceof Ellipse) {
-    const closest = ellipseCircleClosestPoint(shapeB, shapeA, Affine2.invert(transform, new Affine2()))
+    const closest = ellipseCircleClosestPoint(shapeB, shapeA, Affine2.inverse(transform, new Affine2()))
     closest.flip()
     return [closest]
   }
