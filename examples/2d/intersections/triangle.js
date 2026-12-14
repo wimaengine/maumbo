@@ -77,7 +77,7 @@ function triangle1(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -107,7 +107,7 @@ function triangle2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -138,7 +138,7 @@ function triangle3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -169,7 +169,7 @@ function triangle4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -199,7 +199,7 @@ function triangle5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -230,7 +230,7 @@ function triangleRectangle1(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -260,7 +260,7 @@ function triangleRectangle2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -291,7 +291,7 @@ function triangleRectangle3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -321,7 +321,7 @@ function triangleRectangle4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -351,7 +351,7 @@ function triangleRectangle5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -382,7 +382,7 @@ function triangleCircle1(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -412,7 +412,7 @@ function triangleCircle2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -443,7 +443,7 @@ function triangleCircle3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -473,7 +473,7 @@ function triangleCircle4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -503,7 +503,7 @@ function triangleCircle5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -534,7 +534,7 @@ function trianglePolygon1(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -564,7 +564,7 @@ function trianglePolygon2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -595,7 +595,7 @@ function trianglePolygon3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -625,7 +625,7 @@ function trianglePolygon4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -655,7 +655,7 @@ function trianglePolygon5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -686,7 +686,7 @@ function triangleCapsule1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -716,7 +716,7 @@ function triangleCapsule2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -747,7 +747,7 @@ function triangleCapsule3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -777,7 +777,7 @@ function triangleCapsule4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -807,7 +807,7 @@ function triangleCapsule5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -834,7 +834,7 @@ function triangleLine1(gizmo, time) {
     .line(new Vector2(-line2.halfLength, 0), new Vector2(line2.halfLength, 0))
     .axes(30)
     .reset()
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -863,7 +863,7 @@ function triangleLine2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -894,7 +894,7 @@ function triangleLine3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -924,7 +924,7 @@ function triangleLine4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -953,5 +953,5 @@ function triangleLine5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }

@@ -77,7 +77,7 @@ function polygons(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -108,7 +108,7 @@ function rectanglePolygon(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -139,7 +139,7 @@ function rectanglePolygon2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -169,7 +169,7 @@ function trianglePolygon(gizmo, time) {
     .lineStrip(rect2.getPoints(), Color.WHITE)
     .axes(30)
     .reset()
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -200,7 +200,7 @@ function trianglePolygon2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -231,7 +231,7 @@ function circlePolygon(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -262,7 +262,7 @@ function circlePolygon2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -292,7 +292,7 @@ function polygons2(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -323,7 +323,7 @@ function polygons3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -353,7 +353,7 @@ function polygons4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -383,7 +383,7 @@ function polygons5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -414,7 +414,7 @@ function rectanglePolygon3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -444,7 +444,7 @@ function rectanglePolygon4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -474,7 +474,7 @@ function rectanglePolygon5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -505,7 +505,7 @@ function trianglePolygon3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -535,7 +535,7 @@ function trianglePolygon4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -565,7 +565,7 @@ function trianglePolygon5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -596,7 +596,7 @@ function circlePolygon3(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -626,7 +626,7 @@ function circlePolygon4(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -656,7 +656,7 @@ function circlePolygon5(gizmo, time) {
     .axes(30)
     .reset()
   
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -687,7 +687,7 @@ function polygonCapsule1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -717,7 +717,7 @@ function polygonCapsule2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -748,7 +748,7 @@ function polygonCapsule3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -778,7 +778,7 @@ function polygonCapsule4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -808,7 +808,7 @@ function polygonCapsule5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -838,7 +838,7 @@ function polygonLine1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -867,7 +867,7 @@ function polygonLine2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -898,7 +898,7 @@ function polygonLine3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -928,7 +928,7 @@ function polygonLine4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }
 
 /**
@@ -957,5 +957,5 @@ function polygonLine5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawIntersections(gizmo, intersection, transformA)) return
+  if (intersection) drawIntersections(gizmo, intersection, transformA)
 }

@@ -110,7 +110,7 @@ function createDemo(shapeA, shapeB, x, y, variant, offset) {
       .axes(30)
       .reset()
 
-    if (!drawIntersections(gizmo, intersection, transformA)) return
+    if (intersection) drawIntersections(gizmo, intersection, transformA)
   }
 }
 

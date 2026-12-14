@@ -79,7 +79,7 @@ function rectangle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -110,7 +110,7 @@ function rectangle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -143,7 +143,7 @@ function rectangle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -178,7 +178,7 @@ function rectangle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -213,7 +213,7 @@ function rectangle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -247,7 +247,7 @@ function rectangleCircle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -280,7 +280,7 @@ function rectangleCircle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -314,7 +314,7 @@ function rectangleCircle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -347,7 +347,7 @@ function rectangleCircle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -380,7 +380,7 @@ function rectangleCircle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -415,7 +415,7 @@ function rectangleTriangle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -449,7 +449,7 @@ function rectangleTriangle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -484,7 +484,7 @@ function rectangleTriangle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -518,7 +518,7 @@ function rectangleTriangle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -552,7 +552,7 @@ function rectangleTriangle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -586,7 +586,7 @@ function rectanglePolygon1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -619,7 +619,7 @@ function rectanglePolygon2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -653,7 +653,7 @@ function rectanglePolygon3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -686,7 +686,7 @@ function rectanglePolygon4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -719,7 +719,7 @@ function rectanglePolygon5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -754,7 +754,7 @@ function rectangleCapsule1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -788,7 +788,7 @@ function rectangleCapsule2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -823,7 +823,7 @@ function rectangleCapsule3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -857,7 +857,7 @@ function rectangleCapsule4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -891,7 +891,7 @@ function rectangleCapsule5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -924,7 +924,7 @@ function rectangleLine1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -956,7 +956,7 @@ function rectangleLine2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -990,7 +990,7 @@ function rectangleLine3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1023,7 +1023,7 @@ function rectangleLine4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1055,5 +1055,5 @@ function rectangleLine5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }

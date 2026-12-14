@@ -80,7 +80,7 @@ function capsule1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -113,7 +113,7 @@ function capsule2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -147,7 +147,7 @@ function capsule3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -183,7 +183,7 @@ function capsule4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -218,7 +218,7 @@ function capsule5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -252,7 +252,7 @@ function capsuleCircle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -285,7 +285,7 @@ function capsuleCircle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -319,7 +319,7 @@ function capsuleCircle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -353,7 +353,7 @@ function capsuleCircle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -387,7 +387,7 @@ function capsuleCircle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -422,7 +422,7 @@ function capsuleRectangle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -456,7 +456,7 @@ function capsuleRectangle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -491,7 +491,7 @@ function capsuleRectangle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -525,7 +525,7 @@ function capsuleRectangle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -559,7 +559,7 @@ function capsuleRectangle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -594,7 +594,7 @@ function capsuleTriangle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -628,7 +628,7 @@ function capsuleTriangle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -663,7 +663,7 @@ function capsuleTriangle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -697,7 +697,7 @@ function capsuleTriangle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -731,7 +731,7 @@ function capsuleTriangle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -764,7 +764,7 @@ function capsulePolygon1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -796,7 +796,7 @@ function capsulePolygon2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -829,7 +829,7 @@ function capsulePolygon3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -861,7 +861,7 @@ function capsulePolygon4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -893,7 +893,7 @@ function capsulePolygon5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -923,7 +923,7 @@ function capsuleLine1(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -952,7 +952,7 @@ function capsuleLine2(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -983,7 +983,7 @@ function capsuleLine3(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1013,7 +1013,7 @@ function capsuleLine4(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1042,5 +1042,5 @@ function capsuleLine5(gizmo, time) {
     .axes(30)
     .reset()
 
-  if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }

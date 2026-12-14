@@ -167,7 +167,7 @@ function compound1(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -230,7 +230,7 @@ function compound2(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -293,7 +293,7 @@ function compound3(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -356,7 +356,7 @@ function compound4(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -419,7 +419,7 @@ function compound5(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -466,7 +466,7 @@ function compoundCircle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -513,7 +513,7 @@ function compoundCircle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -560,7 +560,7 @@ function compoundCircle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -607,7 +607,7 @@ function compoundCircle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -654,7 +654,7 @@ function compoundCircle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -701,7 +701,7 @@ function compoundRectangle1(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -748,7 +748,7 @@ function compoundRectangle2(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -795,7 +795,7 @@ function compoundRectangle3(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -842,7 +842,7 @@ function compoundRectangle4(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -889,7 +889,7 @@ function compoundRectangle5(gizmo, time) {
     .axes(30)
     .reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -933,7 +933,7 @@ function compoundCompound1(gizmo, time) {
   drawCompound(gizmo, shapeB, transformB)
   gizmo.setTransform(transformB).axes(30).reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -977,7 +977,7 @@ function compoundCompound2(gizmo, time) {
   drawCompound(gizmo, shapeB, transformB)
   gizmo.setTransform(transformB).axes(30).reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1021,7 +1021,7 @@ function compoundCompound3(gizmo, time) {
   drawCompound(gizmo, shapeB, transformB)
   gizmo.setTransform(transformB).axes(30).reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1065,7 +1065,7 @@ function compoundCompound4(gizmo, time) {
   drawCompound(gizmo, shapeB, transformB)
   gizmo.setTransform(transformB).axes(30).reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }
 
 /**
@@ -1109,5 +1109,5 @@ function compoundCompound5(gizmo, time) {
   drawCompound(gizmo, shapeB, transformB)
   gizmo.setTransform(transformB).axes(30).reset()
 
-  drawContacts(gizmo, contacts, transformA, transformB)
+  if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
 }

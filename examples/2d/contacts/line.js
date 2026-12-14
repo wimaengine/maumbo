@@ -110,7 +110,7 @@ function createDemo(shapeA, shapeB, x, y, variant, offset) {
       .axes(30)
       .reset()
 
-    if (!drawContacts(gizmo, contacts, transformA, transformB)) return
+    if (contacts) drawContacts(gizmo, contacts, transformA, transformB)
   }
 }
 
