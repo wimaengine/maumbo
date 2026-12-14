@@ -1,13 +1,13 @@
 import { Affine2, Vector2 } from 'hisabati'
 
 export class Contact2D {
-  pointA
-  pointB
-  normalA
-  normalB
+  pointA: Vector2
+  pointB: Vector2
+  normalA: Vector2
+  normalB: Vector2
   depth = 0
-  tangentA = new Vector2()
-  tangentB = new Vector2()
+  tangentA: Vector2 = new Vector2()
+  tangentB: Vector2 = new Vector2()
 
   constructor(
     pointA: Vector2,

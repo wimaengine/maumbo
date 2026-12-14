@@ -5,11 +5,11 @@ import type { Rotary } from 'hisabati'
  * A 2d segment.
  */
 export class TriangleBound2D {
-  a
-  b
-  c
+  a: Vector2
+  b: Vector2
+  c: Vector2
 
-  constructor(a = new Vector2(), b = new Vector2(), c = new Vector2()) {
+  constructor(a: Vector2 = new Vector2(), b: Vector2 = new Vector2(), c: Vector2 = new Vector2()) {
     this.a = a
     this.b = b
     this.c = c

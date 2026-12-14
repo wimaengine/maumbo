@@ -6,19 +6,11 @@ import type { Rotary } from 'hisabati'
  */
 export class BoundingBox2D {
 
-  /**
-   * The upper limit of the bounding box.
-   *
-   * @type {Vector2}
-   */
-  max
+  /** The upper limit of the bounding box. */
+  max: Vector2
 
-  /**
-   * The lower limit of the bounding box.
-   *
-   * @type {Vector2}
-   */
-  min
+  /** The lower limit of the bounding box. */
+  min: Vector2
 
   constructor(minX = 0, minY = 0, maxX = 0, maxY = 0) {
     this.max = new Vector2(maxX, maxY)

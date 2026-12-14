@@ -6,19 +6,11 @@ import type { Rotary } from 'hisabati'
  */
 export class Segment2D {
 
-  /**
-   * The start of the segment.
-   *
-   * @type {Vector2}
-   */
-  start
+  /** The start of the segment. */
+  start: Vector2
 
-  /**
-   * The end of the segment.
-   *
-   * @type {Vector2}
-   */
-  end
+  /** The end of the segment. */
+  end: Vector2
 
   constructor(start: Vector2 = new Vector2(), end: Vector2 = new Vector2()) {
     this.start = start

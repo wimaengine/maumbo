@@ -5,19 +5,11 @@ import { Affine3, Quaternion, Vector3 } from 'hisabati'
  */
 export class BoundingBox3D {
 
-  /**
-   * The upper limit of the bounding box.
-   *
-   * @type {Vector3}
-   */
-  max
+  /** The upper limit of the bounding box. */
+  max: Vector3
 
-  /**
-   * The lower limit of the bounding box.
-   *
-   * @type {Vector3}
-   */
-  min
+  /** The lower limit of the bounding box. */
+  min: Vector3
 
   constructor(minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0) {
     this.max = new Vector3(maxX, maxY, maxZ)

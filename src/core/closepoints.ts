@@ -1,8 +1,8 @@
 import { Affine2, Vector2 } from 'hisabati'
 
 export class ClosestPoint2D {
-  pointA = new Vector2()
-  pointB = new Vector2()
+  pointA: Vector2 = new Vector2()
+  pointB: Vector2 = new Vector2()
   distance = 0
 
   constructor(pointA: Vector2, pointB: Vector2, distance: number) {

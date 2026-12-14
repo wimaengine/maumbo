@@ -1,7 +1,7 @@
 export class Cuboid {
-  halfWidth
-  halfHeight
-  halfLength
+  halfWidth: number
+  halfHeight: number
+  halfLength: number
 
   constructor(halfWidth: number, halfHeight: number, halfLength: number) {
     this.halfWidth = halfWidth

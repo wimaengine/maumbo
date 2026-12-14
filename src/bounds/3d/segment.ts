@@ -5,19 +5,11 @@ import { Affine3, Quaternion, Vector3 } from 'hisabati'
  */
 export class Segment3D {
 
-  /**
-   * The start of the segment.
-   *
-   * @type {Vector3}
-   */
-  start
+  /** The start of the segment. */
+  start: Vector3
 
-  /**
-   * The end of the segment.
-   *
-   * @type {Vector3}
-   */
-  end
+  /** The end of the segment. */
+  end: Vector3
 
   constructor(minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0) {
     this.start = new Vector3(minX, minY, minZ)

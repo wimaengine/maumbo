@@ -2,31 +2,16 @@
 
 import { Affine2, Affine3, Rotary, TAU, Vector2, Vector3, BVector2 } from 'hisabati'
 import { Color } from 'marangi'
+import type { Contact2D } from '../core/contact.js'
+import type { Intersection2D } from '../core/intersection.js'
 
-/**
- * @template T
- */
-export class GizmoBuffer {
+type CanvasDraw = (gizmo: Gizmo2D, time: number) => void
 
-  /**
-   * @type {T[]}
-   */
-  positions = []
-
-  /**
-   * @type {Color[]}
-   */
-  colors = []
-
-  /**
-   * @type {T[]}
-   */
-  stripPositions = []
-
-  /**
-   * @type {Color[]}
-   */
-  stripColors = []
+export class GizmoBuffer<T> {
+  positions: T[] = []
+  colors: Color[] = []
+  stripPositions: T[] = []
+  stripColors: Color[] = []
   clear() {
     this.positions.length = 0
     this.colors.length = 0
@@ -35,17 +20,8 @@ export class GizmoBuffer {
   }
 }
 export class Gizmo2D {
-
-  /**
-   * @private
-   * @type {Affine2}
-   */
-  transformation = new Affine2()
-
-  /**
-   * @type {GizmoBuffer<Vector2>}
-   */
-  buffer = new GizmoBuffer()
+  private transformation: Affine2 = new Affine2()
+  buffer: GizmoBuffer<Vector2> = new GizmoBuffer<Vector2>()
 
   constructor() {
   }
@@ -62,7 +38,7 @@ export class Gizmo2D {
   /**
    * @param {Affine2} matrix
    */
-  setTransform(matrix) {
+  setTransform(matrix: Affine2) {
     this.transformation.copy(matrix)
     return this
   }
@@ -71,7 +47,7 @@ export class Gizmo2D {
    * @param {Affine2} matrix
    * @returns {this}
    */
-  transform(matrix) {
+  transform(matrix: Affine2) {
     Affine2.multiply(this.transformation, matrix, this.transformation)
 
     return this
@@ -82,7 +58,7 @@ export class Gizmo2D {
    * @param {number} y
    * @returns {this}
    */
-  translate(x, y) {
+  translate(x: number, y: number) {
     Affine2.translate(this.transformation, new Vector2(x, y), this.transformation)
 
     return this
@@ -92,7 +68,7 @@ export class Gizmo2D {
    * @param {number} angle
    * @returns {this}
    */
-  rotate(angle) {
+  rotate(angle: number) {
     Affine2.rotate(this.transformation, Rotary.fromAngle(angle), this.transformation)
 
     return this
@@ -103,7 +79,7 @@ export class Gizmo2D {
    * @param {number} y
    * @returns {this}
    */
-  scale(x, y) {
+  scale(x: number, y: number) {
     Affine2.scale(this.transformation, new Vector2(x, y), this.transformation)
 
     return this
@@ -116,9 +92,9 @@ export class Gizmo2D {
    * @returns
    */
   line(
-    start = Vector2.Zero.clone(),
-    end = Vector2.X.clone(),
-    color = Color.WHITE
+    start: Vector2 = Vector2.Zero.clone(),
+    end: Vector2 = Vector2.X.clone(),
+    color: Color = Color.WHITE
   ) {
     this.lineGradient(start, end, color, color)
 
@@ -132,7 +108,7 @@ export class Gizmo2D {
    * @param {Color} colorEnd
    * @returns {this}
    */
-  lineGradient(start, end, colorStart, colorEnd) {
+  lineGradient(start: Vector2, end: Vector2, colorStart: Color, colorEnd: Color) {
     this.buffer.positions.push(
       this.transformation.transform(start),
       this.transformation.transform(end)
@@ -147,7 +123,7 @@ export class Gizmo2D {
    * @param {Color} color
    * @returns {this}
    */
-  lineStrip(strips, color, closed = true) {
+  lineStrip(strips: Vector2[], color: Color, closed = true) {
     for (let i = 0; i < strips.length; i++) {
       this.buffer.stripPositions.push(Affine2.transform(this.transformation, strips[i]))
       this.buffer.stripColors.push(color)
@@ -168,7 +144,7 @@ export class Gizmo2D {
    * @param {[Vector2,Color][]} strips
    * @returns {this}
    */
-  lineStripGradient(strips) {
+  lineStripGradient(strips: [Vector2, Color][]) {
     for (let i = 0; i < strips.length; i++) {
       this.buffer.stripPositions.push(this.transformation.transform(strips[i][0]))
       this.buffer.stripColors.push(strips[i][1])
@@ -189,7 +165,7 @@ export class Gizmo2D {
    * @param {number} resolution
    * @returns {this}
    */
-  arc(arcStart, arcEnd, radiusX = 1, radiusY = 1, color = Color.WHITE.clone(), resolution = 32) {
+  arc(arcStart: number, arcEnd: number, radiusX = 1, radiusY = 1, color: Color = Color.WHITE.clone(), resolution = 32) {
     const spacing = (arcEnd - arcStart) / resolution
     const radii = new Vector2(radiusX, radiusY)
     const positions = []
@@ -212,9 +188,9 @@ export class Gizmo2D {
    * @returns {this}
    */
   arrow(
-    direction = Vector2.X.clone(),
+    direction: Vector2 = Vector2.X.clone(),
     length = 1,
-    color = Color.RED.clone()
+    color: Color = Color.RED.clone()
   ) {
     this.line(
       Vector2.Zero.clone(),
@@ -233,10 +209,10 @@ export class Gizmo2D {
    * @returns {this}
    */
   grid(
-    cellCount = new Vector2(20, 20),
-    spacing = new Vector2(1, 1),
-    color = Color.WHITE,
-    drawEdges = new BVector2()
+    cellCount: Vector2 = new Vector2(20, 20),
+    spacing: Vector2 = new Vector2(1, 1),
+    color: Color = Color.WHITE,
+    drawEdges: BVector2 = new BVector2()
   ) {
     const dimensions = Vector2.multiply(spacing, cellCount).multiplyScalar(0.5)
     const offset = new Vector2().set(
@@ -267,7 +243,7 @@ export class Gizmo2D {
    * @param {number} length
    * @returns {this}
    */
-  axes(length) {
+  axes(length: number) {
     this
       .arrow(
         Vector2.X.clone(),
@@ -289,7 +265,7 @@ export class Gizmo2D {
    * @param {number} resolution
    * @returns {this}
    */
-  circle(radius, color = Color.WHITE, resolution = 32) {
+  circle(radius: number, color: Color = Color.WHITE, resolution = 32) {
     this.arc(0, TAU, radius, radius, color, resolution)
 
     return this
@@ -301,7 +277,7 @@ export class Gizmo2D {
    * @param {Color} color
    * @returns {this}
    */
-  aabb(halfWidth, halfHeight, color = Color.WHITE) {
+  aabb(halfWidth: number, halfHeight: number, color: Color = Color.WHITE) {
     this.lineStrip(
       [
         new Vector2(-halfWidth, -halfHeight),
@@ -323,13 +299,13 @@ export class Gizmo2D {
    * @param {number} resolution
    * @returns {this}
    */
-  ellipse(radiusX, radiusY, color = Color.WHITE, resolution = 32) {
+  ellipse(radiusX: number, radiusY: number, color: Color = Color.WHITE, resolution = 32) {
     this.arc(0, TAU, radiusX, radiusY, color, resolution)
 
     return this
   }
 
-  capsule(radius, halfHeight, color = Color.WHITE, resolution = 16) {
+  capsule(radius: number, halfHeight: number, color: Color = Color.WHITE, resolution = 16) {
     const positions = []
     const top = new Vector2(0, halfHeight)
     const bottom = new Vector2(0, -halfHeight)
@@ -356,7 +332,7 @@ export class Gizmo2D {
    * @param {CanvasRenderingContext2D} context 
    * @returns 
    */
-  draw(context) {
+  draw(context: CanvasRenderingContext2D) {
     if (!context) return
 
     context.save()
@@ -416,17 +392,8 @@ export class Gizmo2D {
  * Should be used for visual debugging.
  */
 export class Gizmo3D {
-
-  /**
-   * @private
-   * @type {Affine3}
-   */
-  transformation = new Affine3()
-
-  /**
-   * @type {GizmoBuffer<Vector3>}
-   */
-  buffer = new GizmoBuffer()
+  private transformation: Affine3 = new Affine3()
+  buffer: GizmoBuffer<Vector3> = new GizmoBuffer<Vector3>()
 
   /**
    */
@@ -529,7 +496,7 @@ export class Canvas2D {
     return this.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1)
   }
 
-  resize(width, height, pixelRatio = 1) {
+  resize(width: number, height: number, pixelRatio = 1) {
     this.width = width
     this.height = height
     this.pixelRatio = pixelRatio
@@ -538,7 +505,7 @@ export class Canvas2D {
     return this
   }
 
-  start(draws) {
+  start(draws: CanvasDraw | CanvasDraw[]) {
     this.draws = Array.isArray(draws) ? draws : [draws]
     this.sceneTime = 0
     this.lastFrameTime = null
@@ -571,7 +538,7 @@ export class Canvas2D {
     return this
   }
 
-  applyZoom(nextZoom, focusX, focusY) {
+  applyZoom(nextZoom: number, focusX: number, focusY: number) {
     const clampedZoom = Math.max(this.minZoom, Math.min(this.maxZoom, nextZoom))
 
     if (clampedZoom === this.zoom) {
@@ -611,7 +578,7 @@ export class Canvas2D {
     return this
   }
 
-  handlePointerDown(event) {
+  handlePointerDown(event: PointerEvent) {
     const canPan =
       event.pointerType === 'touch' ||
       event.pointerType === 'pen' ||
@@ -642,7 +609,7 @@ export class Canvas2D {
     return this
   }
 
-  handlePointerMove(event) {
+  handlePointerMove(event: PointerEvent) {
     const pointer = this.activePointers.get(event.pointerId)
 
     if (!pointer) {
@@ -672,7 +639,7 @@ export class Canvas2D {
     return this
   }
 
-  handlePointerUp(event) {
+  handlePointerUp(event: PointerEvent) {
     this.activePointers.delete(event.pointerId)
 
     if (this.canvas.hasPointerCapture(event.pointerId)) {
@@ -704,7 +671,7 @@ export class Canvas2D {
     return this
   }
 
-  handleLostPointerCapture(event) {
+  handleLostPointerCapture(event: PointerEvent) {
     this.activePointers.delete(event.pointerId)
 
     if (event.pointerId === this.panPointerId) {
@@ -728,7 +695,7 @@ export class Canvas2D {
     return this
   }
 
-  handleWheel(event) {
+  handleWheel(event: WheelEvent) {
     const zoomFactor = Math.exp(-event.deltaY * 0.001)
     this.applyZoom(this.zoom * zoomFactor, event.clientX, event.clientY)
     event.preventDefault()
@@ -736,7 +703,7 @@ export class Canvas2D {
     return this
   }
 
-  loop(time) {
+  loop(time: number) {
     if (this.lastFrameTime === null) {
       this.lastFrameTime = time
     } else if (!this.paused) {
@@ -837,7 +804,7 @@ export class Canvas2D {
   }
 }
 
-export function drawContacts(gizmo, contacts, transformA, transformB) {
+export function drawContacts(gizmo: Gizmo2D, contacts: Contact2D[], transformA: Affine2, transformB: Affine2) {
   if (!contacts || contacts.length === 0) {
     return false
   }
@@ -875,7 +842,7 @@ export function drawContacts(gizmo, contacts, transformA, transformB) {
   return true
 }
 
-export function drawIntersections(gizmo, intersection, transformA) {
+export function drawIntersections(gizmo: Gizmo2D, intersection: Intersection2D, transformA: Affine2) {
   if (!intersection || intersection.points.length === 0) {
     return false
   }

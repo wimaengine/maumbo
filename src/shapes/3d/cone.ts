@@ -1,6 +1,6 @@
 export class Cone {
-    halfHeight
-    radius
+    halfHeight: number
+    radius: number
     constructor(halfHeight:number, radius:number) {
         this.halfHeight = halfHeight
         this.radius = radius

@@ -4,11 +4,11 @@ import { Affine3, Quaternion, Vector3 } from 'hisabati'
  * A 2d segment.
  */
 export class TriangleBound3D {
-  a
-  b
-  c
+  a: Vector3
+  b: Vector3
+  c: Vector3
 
-  constructor(a = new Vector3(), b = new Vector3(), c = new Vector3()) {
+  constructor(a: Vector3 = new Vector3(), b: Vector3 = new Vector3(), c: Vector3 = new Vector3()) {
     this.a = a
     this.b = b
     this.c = c

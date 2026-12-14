@@ -1,7 +1,7 @@
 export class Ellipsoid {
-    radiusX
-    radiusY
-    radiusZ
+    radiusX: number
+    radiusY: number
+    radiusZ: number
 
     constructor(radiusX = 0.5, radiusY = 0.5, radiusZ = 0.5) {
         this.radiusX = radiusX

@@ -6,7 +6,7 @@ import type { Rotary } from 'hisabati'
  */
 export class BoundingCircle {
   radius = 0
-  position
+  position: Vector2
 
   constructor(x = 0, y = 0, radius = 0) {
     this.radius = radius

@@ -13,10 +13,10 @@ export class SATProjection {
 }
 
 export class SATStructure {
-  axis = new Vector2(0, 0)
+  axis: Vector2 = new Vector2(0, 0)
   overlap = Infinity
 
-  constructor(axis = new Vector2(0, 0), overlap = Infinity) {
+  constructor(axis: Vector2 = new Vector2(0, 0), overlap = Infinity) {
     this.axis = axis
     this.overlap = overlap
   }

@@ -5,7 +5,7 @@ import { Affine3, Quaternion, Vector3 } from 'hisabati'
  */
 export class BoundingSphere {
   radius = 0
-  position
+  position: Vector3
 
   constructor(x = 0, y = 0, z = 0, radius = 0) {
     this.radius = radius
